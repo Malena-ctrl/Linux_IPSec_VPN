@@ -13,3 +13,31 @@ IPSec encapsulation adds extra overhead to packets. Combined with the smaller MT
    ```bash
    git clone [https://github.com/YOUR_USERNAME/fritzbox-vpn-mtu-fix.git](https://github.com/YOUR_USERNAME/fritzbox-vpn-mtu-fix.git)
    cd fritzbox-vpn-mtu-fix
+
+2. Run the installer:
+```bash 
+chmod +x install.sh
+sudo ./install.sh 
+```
+
+3. Verification :
+Reconnect your VPN and run:
+```bash 
+ip link show tun0
+```
+
+4. Additional Troubleshooting (Firefox)
+If streaming sites still hang over the VPN tunnel after lowering the MTU:
+
+    Disable HTTP/3 (QUIC) in Firefox: go to about:config, search for network.http.http3.enable, and set it to false.
+
+    Hard-reload the page with Ctrl + Shift + R.
+
+5. Uninstall:
+  ```bash 
+  sudo rm /etc/NetworkManager/dispatcher.d/99-vpn-mtu
+```
+   
+ 
+
+ 
