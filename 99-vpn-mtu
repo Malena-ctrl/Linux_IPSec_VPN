@@ -1,0 +1,23 @@
+#!/bin/s#!/bin/sh
+# Automatically lowers MTU on tun0 when the VPN interface comes up
+# Fixes TLS handshake timeouts and infinite loading over mobile hotspots/IPSec.
+
+INTERFACE="$1"
+ACTION="$2"
+TARGET_MTU="1280"
+
+if [ "$INTERFACE" = "tun0" ] && [ "$ACTION" = "up" ]; then
+    logger "99-vpn-mtu: Setting MTU of $INTERFACE to $TARGET_MTU"
+    ip link set dev "$INTERFACE" mtu "$TARGET_MTU"
+fih
+# Automatically lowers MTU on tun0 when the VPN interface comes up
+# Fixes TLS handshake timeouts and infinite loading over mobile hotspots/IPSec.
+
+INTERFACE="$1"
+ACTION="$2"
+TARGET_MTU="1280"
+
+if [ "$INTERFACE" = "tun0" ] && [ "$ACTION" = "up" ]; then
+    logger "99-vpn-mtu: Setting MTU of $INTERFACE to $TARGET_MTU"
+    ip link set dev "$INTERFACE" mtu "$TARGET_MTU"
+fi
